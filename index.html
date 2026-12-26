@@ -1,49 +1,458 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Lumen Legal Studio — Clear counsel, calm process.</title><meta name="description" content="A complete law-studio website with practice areas, a guided intake checker, consultation booking and transparent fixed-fee packages — ready for a buye"/></head><body>
-<header><div class="nav"><a class="brand" id="brand-name" href="#top">Brand</a>
-<button class="chip" id="menu" aria-label="Toggle menu">Menu</button>
-<nav id="main-nav"><a href="#catalogue-section">Explore</a><a href="#features-section">Features</a><a href="#calculator">Calculator</a><a href="#packages-section">Packages</a><a href="#faq">FAQ</a><a href="#enquiry-section">Enquire</a></nav>
-<button class="basket-btn" id="basket-open">Basket (<span id="basket-count">0</span>)</button></div></header>
-<main id="top">
-<section class="hero"><div class="wrap"><p class="kicker" id="kicker"></p><h1 id="hero-title"></h1><p class="lede" id="hero-lede"></p>
-<div class="actions"><a class="btn" href="#catalogue-section">Explore the catalogue</a><a class="btn ghost" href="#enquiry-section">Book / enquire</a></div></div></section>
-<div class="marquee" id="marquee" aria-hidden="true"></div>
-<section id="catalogue-section"><div class="wrap"><p class="kicker">Catalogue</p><h2>Explore, compare, add to basket</h2>
-<div class="toolbar" id="filters"></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search the catalogue…" aria-label="Search"/>
-<select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-<div class="grid" id="catalogue"></div>
-<div class="result" id="detail-wrap" style="margin-top:26px"><div id="detail"></div></div></div></section>
-<section id="features-section"><div class="wrap"><p class="kicker">Why it works</p><h2>Built like a product, not a poster</h2><div class="grid" id="features"></div></div></section>
-<section id="calculator"><div class="wrap split"><div><p class="kicker">Interactive tool</p><h2>Fixed-fee estimator</h2>
-<p>Move the sliders — the estimate updates instantly. Every number here is driven by the editable data file, so a buyer can retune it for their own market.</p></div>
-<div class="card"><label>Documents to review <input id="calc-a" type="range" min="1" max="100" value="12"/></label>
-<label style="margin-top:18px">Consultation hours <input id="calc-b" type="range" min="1" max="52" value="6"/></label>
-<div class="result" id="calc-out" style="margin-top:20px"></div></div></div></section>
-<section id="packages-section"><div class="wrap"><p class="kicker">Packages</p><h2>Simple, honest pricing</h2>
-<label class="toggle"><input type="checkbox" id="annual" style="width:auto"/> Annual billing (two months free)</label>
-<div class="grid" id="packages"></div></div></section>
-<section id="faq"><div class="wrap"><p class="kicker">Questions</p><h2>Everything buyers ask first</h2><div id="faqs"></div></div></section>
-<section id="enquiry-section"><div class="wrap split"><div><p class="kicker">Get started</p><h2>Book, enquire, or ask anything</h2>
-<p id="contact-line"></p><p>The form validates in the browser and produces a clear confirmation summary. Connect it to email, a CRM or a booking system when you go live.</p>
-<div class="result" id="enquiry-result">Your confirmation summary will appear here.</div></div>
-<form id="enquiry" class="card" novalidate>
-<label>Your name <input name="name" required autocomplete="name"/></label>
-<label>Email <input name="email" type="email" required autocomplete="email"/></label>
-<label>Phone <input name="phone" type="tel" autocomplete="tel"/></label>
-<label>I am interested in <select name="interest"><option>Business</option><option>Property</option><option>Family</option><option>Employment</option><option>General enquiry</option></select></label>
-<label>Preferred date <input name="date" type="date"/></label>
-<label>Message <textarea name="message" rows="4" placeholder="Tell us what you need…"></textarea></label>
-<button class="btn" type="submit">Send enquiry</button></form></div></section>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Lumen Legal Studio — Counsel, composed.</title>
+<meta name="description" content="Lumen is a private legal studio for founders, families and estates. Fixed-fee counsel, a guided intake, and chambers that feel like a library, not an office."/>
+<meta name="theme-color" content="#f3eee1"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1610'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23c9a45c' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Lumen Legal Studio — Counsel, composed."/>
+<meta property="og:description" content="Lumen is a private legal studio for founders, families and estates. Fixed-fee counsel, a guided intake, and chambers that feel like a library, not an office."/>
+<meta property="og:image" content="./og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Lumen Legal Studio — Counsel, composed."/>
+<meta name="twitter:description" content="Lumen is a private legal studio for founders, families and estates. Fixed-fee counsel, a guided intake, and chambers that feel like a library, not an office."/>
+<meta name="twitter:image" content="./og.jpg"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<noscript><style id="premium-noscript">.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+<a class="skip-link" href="#practice">Skip to content</a>
+<header class="site-head" id="top">
+  <a class="brand" href="#top" aria-label="Lumen Legal Studio home">
+    <span class="brand-mark" aria-hidden="true">L</span>
+    <span class="brand-text">LUMEN<em>Legal Studio</em></span>
+  </a>
+  <nav class="head-nav" aria-label="Primary">
+    <a href="#practice">Practice</a>
+    <a href="#chambers">Chambers</a>
+    <a href="#process">Process</a>
+    <a href="#fees">Fees</a>
+    <a href="#faq">Answers</a>
+  </nav>
+  <a class="head-cta" href="#intake">Begin intake <span aria-hidden="true">→</span></a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  <a href="#practice">Practice</a><a href="#chambers">Chambers</a><a href="#process">Process</a>
+  <a href="#fees">Fees</a><a href="#faq">Answers</a><a href="#intake">Begin intake</a>
+</nav>
+
+<main>
+  <!-- HERO : layered 3D scene -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-scene" id="hero-scene">
+      <p class="hero-eyebrow layer" data-depth="18">Private counsel · Est. MMXVI · Chambers No. 4</p>
+      <h1 class="hero-title">
+        <span class="layer line" data-depth="42">Counsel,</span>
+        <span class="layer line italic" data-depth="64">composed.</span>
+      </h1>
+      <figure class="hero-figure layer" data-depth="26">
+        <div class="hero-frame">
+          <img src="./src/assets/chambers.jpg" alt="The Lumen chambers library — oak shelves, arched windows and a marble counsel table in afternoon light" fetchpriority="high"/ loading="lazy" decoding="async">
+        </div>
+        <figcaption class="hero-plate layer" data-depth="88">
+          <span class="plate-no">No. 01</span>
+          <span>The Reading Room, where every matter begins with listening.</span>
+        </figcaption>
+      </figure>
+      <div class="hero-copy layer" data-depth="52">
+        <p>Lumen is a small legal studio for founders, families and estates who want
+           clear advice without the theatre. One counsel, one fixed fee, one calm process —
+           from first intake to final signature.</p>
+        <div class="hero-actions">
+          <a class="btn solid" href="#intake">Begin your intake</a>
+          <a class="btn text" href="#practice">Read the practice index <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <p class="hero-side layer" data-depth="12" aria-hidden="true">Lumen — light, applied to law</p>
+    </div>
+    <div class="hero-foot">
+      <span>Response within one working day</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>Fixed fees agreed before work begins</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>Strictly confidential</span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span>Contracts</span><i>·</i><span>Estates &amp; Wills</span><i>·</i><span>Property</span><i>·</i>
+      <span>Family</span><i>·</i><span>Employment</span><i>·</i><span>Disputes</span><i>·</i>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto reveal" aria-label="Our approach">
+    <p class="kicker">The studio</p>
+    <div class="manifesto-grid">
+      <h2 class="serif-big">Most legal trouble is not a lack of law.<br/><em>It is a lack of light.</em></h2>
+      <div class="manifesto-body">
+        <p>We built Lumen the way a good editor builds a manuscript: remove everything
+           that obscures, keep everything that decides. You will always know who holds
+           your matter, what it will cost, and what happens next — in plain language,
+           in writing, before you commit to anything.</p>
+        <p>No hourly meters running in the background. No letters written to impress
+           other lawyers. Just counsel, composed.</p>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt><span class="count" data-count="1400">1400</span>+</dt><dd>Matters guided to close</dd></div>
+      <div><dt><span class="count" data-count="9">9</span> yrs</dt><dd>Of quiet, private practice</dd></div>
+      <div><dt><span class="count" data-count="98">98</span>%</dt><dd>Of clients who return or refer</dd></div>
+      <div><dt>1 day</dt><dd>Maximum wait for a first reply</dd></div>
+    </dl>
+  </section>
+
+  <!-- PRACTICE INDEX -->
+  <section class="practice reveal" id="practice" aria-label="Practice areas">
+    <div class="section-head">
+      <p class="kicker">Index of practice</p>
+      <h2 class="serif-big">Six rooms.<br/><em>One standard.</em></h2>
+      <p class="section-note">Select a room to start your intake with that matter already chosen.</p>
+    </div>
+    <ol class="index-list" id="index-list"></ol>
+  </section>
+
+  <!-- CHAMBERS GALLERY : drag 3D coverflow -->
+  <section class="chambers" id="chambers" aria-label="Inside the chambers">
+    <div class="section-head light reveal">
+      <p class="kicker">The chambers</p>
+      <h2 class="serif-big">A library first.<br/><em>An office second.</em></h2>
+      <p class="section-note">Drag to walk the rooms. Consultations are held here, or by video — your choice, same counsel.</p>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Chambers gallery, drag or use arrow keys">
+      <div class="gallery-stage" id="gallery-stage">
+        <figure class="slide" data-caption="The Reading Room — first consultations">
+          <img src="./src/assets/reading-room.jpg" alt="Reading room with cognac leather armchairs, oak bookcases and a marble side table" draggable="false"/ loading="lazy" decoding="async">
+          <figcaption><span>01</span>The Reading Room</figcaption>
+        </figure>
+        <figure class="slide" data-caption="The Signing Table — where matters conclude">
+          <img src="./src/assets/signing.jpg" alt="A fountain pen signing a document on a marble desk beside a brass lamp" draggable="false"/ loading="lazy" decoding="async">
+          <figcaption><span>02</span>The Signing Table</figcaption>
+        </figure>
+        <figure class="slide" data-caption="The North Windows — afternoon light, kept deliberately">
+          <img src="./src/assets/north-windows.jpg" alt="Arched north windows above a long oak counsel table in morning light" draggable="false"/ loading="lazy" decoding="async">
+          <figcaption><span>03</span>The North Windows</figcaption>
+        </figure>
+        <figure class="slide plate-slide" data-caption="House rule — plain language, always">
+          <div class="plate-inner">
+            <p class="plate-quote">“If a client cannot repeat<br/>the advice back to us,<br/><em>we have not finished giving it.”</em></p>
+            <p class="plate-sign">— House rule No. 1, framed by the door</p>
+          </div>
+          <figcaption><span>04</span>The House Rule</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="gallery-controls">
+      <button class="g-btn" id="g-prev" aria-label="Previous room">←</button>
+      <p class="g-caption" id="g-caption" aria-live="polite">Drag or use the arrows to walk through the rooms.</p>
+      <button class="g-btn" id="g-next" aria-label="Next room">→</button>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process reveal" id="process" aria-label="How it works">
+    <p class="kicker">The process</p>
+    <h2 class="serif-big">Four steps, <em>no surprises.</em></h2>
+    <ol class="steps">
+      <li><span class="step-no">I</span><h3>Intake</h3><p>Three minutes, guided below. Tell us the shape of the matter; we check for conflicts the same day.</p></li>
+      <li><span class="step-no">II</span><h3>Counsel call</h3><p>A thirty-minute conversation with the counsel who will hold your matter. Advice, options, honest odds.</p></li>
+      <li><span class="step-no">III</span><h3>Fixed fee</h3><p>One written figure for the whole matter, agreed before work begins. It does not move unless the matter does.</p></li>
+      <li><span class="step-no">IV</span><h3>Close &amp; keep</h3><p>Documents signed, copies archived in your private vault, and a closing letter in plain language.</p></li>
+    </ol>
+  </section>
+
+  <!-- FEES -->
+  <section class="fees reveal" id="fees" aria-label="Fee estimator">
+    <div class="fees-grid">
+      <div>
+        <p class="kicker">Fees, in the open</p>
+        <h2 class="serif-big">Know the figure<br/><em>before the first letter.</em></h2>
+        <p class="fees-copy">Move the measures. The estimate follows the same table we use
+           internally — your written quote after the counsel call will sit inside this range,
+           or we will tell you exactly why it cannot.</p>
+        <figure class="fees-figure tilt" data-tilt>
+          <img src="./src/assets/desk-detail.jpg" alt="Brass seal stamp, fountain pen and clothbound books on a marble desk" loading="lazy"/ decoding="async">
+          <figcaption>Every engagement letter states the full fee on page one.</figcaption>
+        </figure>
+      </div>
+      <div class="estimator" aria-label="Estimate your fee">
+        <label class="field">
+          <span>Matter</span>
+          <select id="fee-matter"></select>
+        </label>
+        <label class="field">
+          <span>Documents involved <output id="fee-docs-out">6</output></span>
+          <input type="range" id="fee-docs" min="1" max="40" value="6"/>
+        </label>
+        <label class="field">
+          <span>Complexity <output id="fee-complex-out">Standard</output></span>
+          <input type="range" id="fee-complex" min="1" max="3" step="1" value="2"/>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fee-urgent"/>
+          <span>Urgent — first advice within 48 hours</span>
+        </label>
+        <div class="estimate" aria-live="polite">
+          <p class="estimate-label">Estimated fixed fee</p>
+          <p class="estimate-figure" id="fee-out">₹45,500 – ₹55,500</p>
+          <p class="estimate-note" id="fee-note">Move the sliders — the estimate updates as you go, and the first letter confirms the exact figure.</p>
+        </div>
+        <a class="btn solid wide" href="#intake">Confirm with an intake</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPERS CHECKLIST -->
+  <section class="papers reveal" id="papers" aria-label="Prepare your papers">
+    <div class="papers-grid">
+      <div>
+        <p class="kicker">Before the first call</p>
+        <h2 class="serif-big">Prepare your papers,<br/><em>arrive composed.</em></h2>
+        <p class="papers-copy">Choose the matter and mark what you already hold. Counsel reads the list before the call, so the thirty minutes go to advice rather than inventory. Anything missing, we will help you gather.</p>
+        <figure class="papers-figure tilt" data-tilt>
+          <img src="./src/assets/signing.jpg" alt="A fountain pen signing a document on a marble desk beside a brass lamp" loading="lazy"/ decoding="async">
+          <figcaption>Brought in order, papers shorten every matter.</figcaption>
+        </figure>
+      </div>
+      <div class="papers-panel">
+        <label class="field">
+          <span>The matter</span>
+          <select id="papers-matter"></select>
+        </label>
+        <div class="papers-progress" aria-hidden="true"><span id="papers-bar"></span></div>
+        <p class="papers-count" id="papers-count" aria-live="polite"></p>
+        <ul class="papers-list" id="papers-list"></ul>
+        <p class="papers-verdict" id="papers-verdict" aria-live="polite"></p>
+        <button class="btn solid wide" type="button" id="papers-carry">Carry this into my intake</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTAKE WIZARD -->
+  <section class="intake" id="intake" aria-label="Guided intake">
+    <div class="intake-grid">
+      <div class="intake-intro reveal">
+        <p class="kicker">Guided intake</p>
+        <h2 class="serif-big">Begin in<br/><em>three quiet steps.</em></h2>
+        <p>Nothing you write here is shared, sold or used for marketing. It is read by
+           counsel, checked for conflicts, and answered within one working day.</p>
+        <ul class="intake-assurances">
+          <li>Confidential from the first line</li>
+          <li>No obligation after the counsel call</li>
+          <li>Fixed fee quoted in writing</li>
+        </ul>
+      </div>
+
+      <div class="wizard" id="wizard">
+        <div class="wizard-head">
+          <p class="wizard-step-label" id="wizard-label">Step 1 of 3 — The matter</p>
+          <div class="wizard-progress" aria-hidden="true"><span id="wizard-bar"></span></div>
+        </div>
+
+        <form id="intake-form" novalidate><label class="lf-hp" aria-hidden="true">Leave this field empty<input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label>
+          <fieldset class="w-step active" data-step="1">
+            <legend>The kind of matter</legend>
+            <div class="chip-grid" id="matter-chips" role="radiogroup" aria-label="Matter type"></div>
+            <p class="field-label">How soon first advice is needed</p>
+            <div class="chip-row" id="urgency-chips" role="radiogroup" aria-label="Urgency">
+              <button type="button" class="chip" data-value="Within 48 hours">Within 48 hours</button>
+              <button type="button" class="chip selected" data-value="This week">This week</button>
+              <button type="button" class="chip" data-value="No rush">No rush</button>
+            </div>
+            <label class="field">
+              <span>What happened, in one or two sentences</span>
+              <textarea id="f-summary" rows="3" required></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset class="w-step" data-step="2">
+            <legend>Where we should write</legend>
+            <label class="field"><span>Full name</span>
+              <input id="f-name" type="text" autocomplete="name" required/></label>
+            <label class="field"><span>Email</span>
+              <input id="f-email" type="email" autocomplete="email" required/></label>
+            <label class="field"><span>Preferred counsel-call date</span>
+              <input id="f-date" type="date"/></label>
+            <div class="chip-row" id="mode-chips" role="radiogroup" aria-label="Consultation mode">
+              <button type="button" class="chip selected" data-value="In chambers">In chambers</button>
+              <button type="button" class="chip" data-value="Video call">Video call</button>
+              <button type="button" class="chip" data-value="Phone">Phone</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="w-step" data-step="3">
+            <legend>Read it back, then send.</legend>
+            <dl class="review" id="review"></dl>
+            <label class="check">
+              <input type="checkbox" id="f-consent" required/>
+              <span>I understand this intake is confidential and creates no obligation on either side until an engagement letter is signed.</span>
+            </label>
+          </fieldset>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+          <div class="wizard-actions">
+            <button type="button" class="btn text" id="w-back" hidden>← Back</button>
+            <button type="button" class="btn solid" id="w-next">Continue →</button>
+            <button type="submit" class="btn solid" id="w-submit" hidden>Send intake</button>
+          </div>
+        </form>
+
+        <div class="wizard-done" id="wizard-done" hidden>
+          <p class="done-seal" aria-hidden="true">L</p>
+          <h3>Received, with thanks.</h3>
+          <p id="done-copy"></p>
+          <dl class="review" id="done-review"></dl>
+          <button type="button" class="btn text" id="w-again">Begin another matter →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq reveal" id="faq" aria-label="Answers">
+    <p class="kicker">Questions, answered plainly</p>
+    <h2 class="serif-big">Before you <em>ask.</em></h2>
+    <div class="faq-list" id="faq-list"></div>
+  </section>
+
+  <section class="closing reveal" aria-label="Closing">
+    <p class="closing-line">Bring us the knot.<br/><em>We will bring the light.</em></p>
+    <a class="btn solid" href="#intake">Begin your intake</a>
+  </section>
 </main>
-<footer><div class="wrap"><h2>Lumen Legal Studio</h2><p>An original, rebrand-ready website. Change the name, prices and details in one data file and make it yours.</p>
-<p><a href="#catalogue-section">Catalogue</a> · <a href="#packages-section">Packages</a> · <a href="#enquiry-section">Enquire</a></p>
-<p><small>Demonstration brand created for portfolio purposes. No real orders are processed.</small></p></div></footer>
-<div class="drawer" id="drawer" role="dialog" aria-label="Basket"><div class="drawer-panel">
-<button class="chip" id="basket-close">Close ✕</button><h2>Your basket</h2><div id="basket-items"></div>
-<div class="result" id="basket-total" style="margin:20px 0"></div>
-<form id="checkout"><label>Name <input required autocomplete="name"/></label>
-<label>Email <input type="email" required autocomplete="email"/></label>
-<button class="btn" type="submit">Create order summary</button></form></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script type="module" src="/src/main.ts"></script></body></html>
+
+<footer class="site-foot">
+  <p class="foot-word" aria-hidden="true">LUMEN</p>
+  <div class="foot-grid">
+    <div>
+      <p class="foot-brand">Lumen Legal Studio</p>
+      <p>Chambers No. 4, The Old Library<br/>By appointment, Monday to Saturday</p>
+    </div>
+    <div>
+      <p class="foot-head">Practice</p>
+      <a href="#practice">Contracts</a><a href="#practice">Estates &amp; Wills</a>
+      <a href="#practice">Property</a><a href="#practice">Family</a>
+    </div>
+    <div>
+      <p class="foot-head">Studio</p>
+      <a href="#chambers">Chambers</a><a href="#process">Process</a>
+      <a href="#fees">Fees</a><a href="#intake">Intake</a>
+    </div>
+    <div>
+      <p class="foot-head">Write to us</p>
+      <a href="mailto:chambers@lumenlegal.in">chambers@lumenlegal.in</a>
+      <p>Replies within one working day.</p>
+    </div>
+  </div>
+  <p class="foot-fine">Demonstration brand created for portfolio purposes. Nothing on this page is legal advice, and no real intake is transmitted.</p>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+<noscript><p style="padding:1rem;text-align:center">This experience needs JavaScript for booking, galleries and live pricing. Please enable JavaScript, or contact us by email and we will help directly.</p></noscript>
+<!--MOTION-LAYER-V1-->
+<style id="motion-layer-v1">
+html{scroll-behavior:smooth}html,body{overflow-x:clip!important}
+#m-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,#d4af37,#fff2b0,#d4af37);box-shadow:0 0 12px #d4af3788;pointer-events:none}
+.m-reveal{opacity:0;transform:translateY(34px) rotateX(6deg);transform-origin:50% 100%;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.m-reveal.m-in{opacity:1;transform:none}
+.m-hero-in{animation:mHero 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes mHero{from{opacity:0;transform:translateY(44px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.m-particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#d4af3700 70%);pointer-events:none;animation:mFloat linear infinite;z-index:1}
+@keyframes mFloat{0%{transform:translateY(20px);opacity:0}15%{opacity:.9}100%{transform:translateY(-46vh);opacity:0}}
+.m-tilt{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;position:relative}
+.m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none;overflow:hidden}
+.m-tilt:hover::after{transform:translateX(120%)}
+a[class*="btn"],button[class*="btn"],a[class*="cta"],button{position:relative;overflow:hidden}
+a[class*="btn"]::before,button[class*="btn"]::before,a[class*="cta"]::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes mShine{0%,55%{left:-80%}85%,100%{left:130%}}
+img.m-zoom{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+img.m-zoom:hover{transform:scale(1.06)}
+.m-gallery{transition:transform .3s ease-out;will-change:transform}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m-reveal{opacity:1;transform:none;transition:none}.m-hero-in,.m-particle,a[class*="btn"]::before{animation:none!important}.m-particle{display:none}}
+</style>
+<script id="motion-layer-v1-js">
+(function(){if(window.__motionLayerV1)return;window.__motionLayerV1=1;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.createElement('div');bar.id='m-progress';document.body.appendChild(bar);
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+var h1=document.querySelector('h1');if(h1&&!reduced)h1.classList.add('m-hero-in');
+// floating particles in first section/header
+var hero=document.querySelector('section,header,main');if(hero&&!reduced){if(getComputedStyle(hero).position==='static')hero.style.position='relative';for(var i=0;i<22;i++){var p=document.createElement('span');p.className='m-particle';var s=4+Math.random()*10;p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*96)+'%;bottom:'+(Math.random()*30)+'%;animation-duration:'+(5+Math.random()*7)+'s;animation-delay:'+(-Math.random()*8)+'s';hero.appendChild(p);}}
+// scroll reveal stagger
+var sel='h2,h3,section article,article,.card,[class*="card"],[class*="tile"],figure,li';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return e.offsetParent!==null&&e.getBoundingClientRect().height>0;}).slice(0,220);
+if(reduced){els.forEach(function(e){e.classList.add('m-in')});}
+else{els.forEach(function(e,i){e.classList.add('m-reveal');e.style.transitionDelay=((i%6)*70)+'ms';});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('m-in');io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+els.forEach(function(e){io.observe(e);});
+setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('m-in');});},1600);}
+// parallax hero images + gallery zoom/skew
+var imgs=[].slice.call(document.querySelectorAll('img'));imgs.forEach(function(im){im.classList.add('m-zoom');});
+var heroImgs=imgs.slice(0,3);
+if(!reduced){var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){heroImgs.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.translate='0 '+Math.max(-24,Math.min(24,(innerHeight/2-r.top-innerHeight/2)*.04))+'px';});tick=false;});},{passive:true});}
+document.querySelectorAll('[class*="gallery"],[class*="rail"],[class*="track"],[class*="marquee"]').forEach(function(g){g.classList.add('m-gallery');var last=g.scrollLeft||0;g.addEventListener('scroll',function(){var v=(g.scrollLeft-last);last=g.scrollLeft;g.style.transform='skewX('+Math.max(-3,Math.min(3,-v*.06))+'deg)';clearTimeout(g._mt);g._mt=setTimeout(function(){g.style.transform='';},140);},{passive:true});});
+// counters (pure numeric leaf text only)
+document.querySelectorAll('strong,b,span,div,p').forEach(function(e){if(e.children.length)return;var t=(e.textContent||'').trim();var m=t.match(/^([\d,]{1,7})(\+|%|k|K)?$/);if(!m)return;var target=parseInt(m[1].replace(/,/g,''),10);if(!target||target>999999)return;var suffix=m[2]||'';var done=false;var o=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!done){done=true;o.disconnect();if(reduced){e.textContent=t;return;}var st=performance.now();(function step(n){var k=Math.min(1,(n-st)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(target*k).toLocaleString('en-IN')+suffix;if(k<1)requestAnimationFrame(step);else e.textContent=t;})(st);}});o.observe(e);});
+// card tilt (pointer only)
+if(!reduced){var tiltEls=document.querySelectorAll('article,.card,[class*="card"],[class*="panel"],[class*="product"],[class*="plan"]');if(!tiltEls.length)tiltEls=document.querySelectorAll('section>div,main>div');tiltEls.forEach(function(c){c.classList.add('m-tilt');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)';});c.addEventListener('pointerleave',function(){c.style.transform='';});});}
+// magnetic CTA
+if(!reduced){document.querySelectorAll('a[class*="btn"],a[class*="cta"],button[class*="btn"]').forEach(function(b){b.addEventListener('pointermove',function(ev){var r=b.getBoundingClientRect();b.style.translate=((ev.clientX-r.left-r.width/2)*.18)+'px '+((ev.clientY-r.top-r.height/2)*.28)+'px';});b.addEventListener('pointerleave',function(){b.style.translate='';});});}
+// modal / FAQ morph + marquee
+document.querySelectorAll('details,[class*="faq"],[class*="accordion"]').forEach(function(f){f.classList.add('m-faq');f.addEventListener('click',function(){f.animate([{transform:'scale(.995)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});});});
+document.querySelectorAll('dialog,[class*="modal"],[class*="dialog"],[class*="lightbox"],[class*="drawer"],[class*="sheet"]').forEach(function(m){m.classList.add('m-modal');new MutationObserver(function(){if(m.open||m.classList.contains('open')||m.classList.contains('active')||getComputedStyle(m).display!=='none')m.animate([{opacity:0,transform:'translateY(26px) scale(.97)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});}).observe(m,{attributes:true,attributeFilter:['open','class','style']});});
+document.querySelectorAll('[class*="marquee"],[class*="ticker"]').forEach(function(m){m.classList.add('m-marquee');if(!reduced&&m.children.length)m.animate([{transform:'translateX(0)'},{transform:'translateX(-2%)'}],{duration:6000,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});});
+
+})();
+</script>
+<!--/MOTION-LAYER-V1-->
+<nav id="lf-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>
+
+<!-- launch-fix-v1 -->
+<style id="launch-fix-style">
+:focus-visible{outline:3px solid #d9b45b;outline-offset:3px}
+#lf-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;background:#10251e;color:#f5eedd;border:1px solid #d9b45b;border-radius:16px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;max-width:680px;margin:auto}
+#lf-cookie a{color:#f0cd78}#lf-cookie button{margin:10px 8px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #d9b45b;cursor:pointer;font-weight:700}
+#lf-cookie .lf-accept{background:#d9b45b;color:#10251e}#lf-cookie .lf-decline{background:transparent;color:#f5eedd}
+#lf-legal{padding:22px 16px;text-align:center;font:14px system-ui,sans-serif}
+#lf-legal a{margin:0 10px}
+.lf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<div id="lf-cookie" role="dialog" aria-label="Cookie consent"><strong>Cookies</strong><br>We use essential storage for site preferences. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.<br><button type="button" class="lf-accept" id="lf-accept">Accept</button><button type="button" class="lf-decline" id="lf-decline">Decline</button></div>
+<script id="launch-fix-script">
+(function(){
+  // Analytics hook: owner sets a real ID here at deploy time. No ID is invented.
+  window.__ANALYTICS_ID__ = window.__ANALYTICS_ID__ || null;
+  var box=document.getElementById('lf-cookie');
+  try{
+    if(box && !localStorage.getItem('lf-cookie-consent')) box.style.display='block';
+    function set(v){try{localStorage.setItem('lf-cookie-consent',v)}catch(e){} if(box)box.style.display='none';}
+    var a=document.getElementById('lf-accept'), d=document.getElementById('lf-decline');
+    if(a)a.addEventListener('click',function(){set('accepted')});
+    if(d)d.addEventListener('click',function(){set('declined')});
+  }catch(e){ if(box)box.style.display='block'; }
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp && hp.value){ev.preventDefault();return;}
+      var bad=null;
+      f.querySelectorAll('[required]').forEach(function(el){ if(!bad && !String(el.value||'').trim()) bad=el; });
+      var em=f.querySelector('input[type="email"]');
+      if(!bad && em && em.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) bad=em;
+      if(bad){ev.preventDefault();bad.focus();bad.setAttribute('aria-invalid','true');}
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
